@@ -134,6 +134,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-ear-plugin</artifactId>
+                <version>3.4.0</version>
                 <configuration>
                     <!-- Use Java EE ear libraries as needed. Java EE ear libraries
                         are in easy way to package any libraries needed in the ear, and automatically
@@ -151,15 +152,7 @@
                     </webModule>
                     -->
                     </modules>
-                    <fileNameMapping>no-version</fileNameMapping>
-                </configuration>
-            </plugin>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-compiler-plugin</artifactId>
-                <configuration>
-                    <source>8</source>
-                    <target>8</target>
+                    <outputFileNameMapping>@{artifactId}@@{dashClassifier?}@.@{extension}@</outputFileNameMapping>
                 </configuration>
             </plugin>
 

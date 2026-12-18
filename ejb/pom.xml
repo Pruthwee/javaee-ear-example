@@ -26,6 +26,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-ejb-plugin</artifactId>
+                <version>3.3.0</version>
                 <configuration>
                     <ejbVersion>3.0</ejbVersion>
                 </configuration>
@@ -90,6 +91,27 @@
 
         <!-- Declare the APIs we depend on and need for compilation. All of
             them are provided by JBoss EAP -->
+
+        <!-- javax.annotation.PostConstruct was removed from the JDK in Java 11; the API is included in JBoss EAP -->
+        <dependency>
+            <groupId>jakarta.annotation</groupId>
+            <artifactId>jakarta.annotation-api</artifactId>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- javax.xml.bind.annotation.XmlRootElement was removed from the JDK in Java 11; the API is included in JBoss EAP -->
+        <dependency>
+            <groupId>jakarta.xml.bind</groupId>
+            <artifactId>jakarta.xml.bind-api</artifactId>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- Runtime JAXB implementation, used when JAXB serialization is exercised at run time -->
+        <dependency>
+            <groupId>org.glassfish.jaxb</groupId>
+            <artifactId>jaxb-runtime</artifactId>
+            <scope>provided</scope>
+        </dependency>
 
         <!-- Import the EJB API, we use provided scope as the API is included in JBoss EAP -->
         <dependency>
